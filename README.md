@@ -40,22 +40,3 @@ python -m venv .venv
 Ноутбук `practice_01.ipynb` выполняет запросы к Yandex AI Studio и сохраняет трейсы в `.local_traces/practice_01.jsonl`. Эта папка исключена из Git. В ней содержатся тексты запросов и ответов.
 
 Для экспорта создать ключи проекта Langfuse и добавить в существующий `.env` переменные `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` и `LANGFUSE_BASE_URL`. Адрес должен соответствовать региону проекта, например `https://cloud.langfuse.com` для EU.
-
-Установить зависимости из каталога репозитория в PowerShell
-
-```powershell
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Сначала выполнить ноутбук при доступном Yandex AI Studio. Затем переключить VPN при необходимости и отдельно отправить сохранённые трейсы
-
-```powershell
-& .\.venv\Scripts\python.exe export_langfuse.py
-```
-
-Экспорт использует OTLP/HTTP. Успешно отправленные записи отмечаются в `.local_traces/langfuse_sent.json`. При сетевой ошибке оставшиеся записи сохраняются для повторной попытки. При обрыве связи после приёма сервером повторная отправка может создать дубликат.
-
-Ошибка HTTP 403 может указывать на неверный регион или ключи другого проекта. Проверить адрес проекта и пару ключей в настройках Langfuse. Повторный запуск экспортера не вызывает YandexGPT.
-
-- [Ключи Langfuse](https://langfuse.com/faq/all/where-are-langfuse-api-keys)
-- [Экспорт OpenTelemetry](https://langfuse.com/integrations/native/opentelemetry)
